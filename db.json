@@ -2,9 +2,10 @@
   "$schema": "./node_modules/json-server/schema.json",
   "posts": [
     {
-      "id": "1",
-      "title": "a title",
-      "views": 100
+      "title": "tittttt",
+      "views": "2222",
+      "isDeleted": false,
+      "id": "1"
     },
     {
       "id": "2",
@@ -37,21 +38,59 @@
       "views": "900"
     },
     {
-      "id": "6",
-      "title": "h50",
-      "views": "999"
+      "title": "gio 50",
+      "views": "650",
+      "isDeleted": false,
+      "id": "6"
+    },
+    {
+      "title": "chuchin",
+      "views": "1412",
+      "isDeleted": false,
+      "id": "9"
+    },
+    {
+      "id": "10",
+      "title": "muoi",
+      "views": "10",
+      "isDeleted": false
+    },
+    {
+      "id": "11",
+      "title": "hai chuc",
+      "views": "20",
+      "isDeleted": false
+    },
+    {
+      "id": "20",
+      "title": "hai muoi",
+      "views": "1412",
+      "isDeleted": false
+    },
+    {
+      "id": "21",
+      "title": "hai muoi mot",
+      "views": "21",
+      "isDeleted": false
     }
   ],
   "comments": [
     {
       "id": "1",
       "text": "a comment about post 1",
-      "postId": "1"
+      "postId": "1",
+      "isDeleted": false
     },
     {
       "id": "2",
       "text": "another comment about post 1",
       "postId": "1"
+    },
+    {
+      "text": "bay gio la 6 gio 50",
+      "postId": "7",
+      "isDeleted": false,
+      "id": "3"
     }
   ],
   "profile": {

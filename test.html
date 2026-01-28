@@ -1,27 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Phần đầu của tài liệu HTML -->
 <head>
+    <!-- Thiết lập bảng mã ký tự là UTF-8 để hiển thị đúng tiếng Việt -->
     <meta charset="UTF-8">
+    <!-- Thiết lập viewport để hiển thị tốt trên các thiết bị di động -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="main.js"></script>
+    <!-- Tiêu đề của trang web -->
+    <title>Hệ thống Quản lý (Posts & Comments)</title>
+    <!-- Nhúng file script main.js (cho Posts) -->
+    <script src="main.js" defer></script>
+    <!-- Nhúng file script comments.js (cho Comments) -->
+    <script src="comments.js" defer></script>
+    
+    <style>
+        /* CSS cơ bản cho menu điều hướng */
+        nav {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-bottom: 1px solid #ccc;
+        }
+        nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #333;
+        }
+        nav a:hover {
+            color: blue;
+        }
+        /* CSS cho bảng */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        /* CSS cho form */
+        .form-container {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: inline-block;
+            width: 120px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            padding: 5px;
+            width: 250px;
+        }
+        input[type="submit"], button {
+            padding: 5px 15px;
+            cursor: pointer;
+            background-color: #ddd;
+            border: 1px solid #999;
+        }
+        input[type="submit"]:hover, button:hover {
+            background-color: #ccc;
+        }
+        
+        /* CSS phân chia section */
+        section {
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ccc;
+        }
+    </style>
 </head>
+<!-- Phần thân của trang web -->
 <body>
-    <div>
-        <table>
-            <thead>
+    <!-- Menu điều hướng hệ thống -->
+    <nav>
+        <a href="#posts">Quản lý Posts</a>
+    </nav>
+    
+    <!-- SECTION QUẢN LÝ POSTS -->
+    <section id="posts">
+        <h1>Quản lý Posts</h1>
+        <!-- Khu vực hiển thị bảng dữ liệu Posts -->
+        <div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Views</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Dữ liệu Posts sẽ được main.js đổ vào đây -->
+                </tbody>
+            </table>
+        </div> 
+        
+        <!-- Khu vực form nhập liệu Posts -->
+        <div class="form-container">
+            <h3>Thông tin Post</h3>
+            <div class="form-group">
+                <label for="id_txt">ID:</label>
+                <input type="text" id="id_txt" placeholder="ID (Auto if empty)"/>
+            </div>
+            <div class="form-group">
+                <label for="title_txt">Title:</label>
+                <input type="text" id="title_txt" placeholder="Title"/>
+            </div>
+            <div class="form-group">
+                <label for="view_txt">Views:</label>
+                <input type="text" id="view_txt" placeholder="Views"/>
+            </div>
+            <div class="form-group">
+                <label></label>
+                <input type="submit" value="Lưu Post (Save)" onclick="Save()"/>
+            </div>
+        </div>   
+    </section>
 
-            </thead>
-            <tbody id="table-body">
+    <!-- SECTION QUẢN LÝ COMMENTS -->
+    <section id="comments">
+        <h1>Quản lý Comments</h1>
+        <!-- Khu vực hiển thị danh sách Comments -->
+        <div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nội dung (Text)</th>
+                        <th>Post ID</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="comment-table-body">
+                    <!-- Dữ liệu Comments sẽ được comments.js đổ vào đây -->
+                </tbody>
+            </table>
+        </div>
 
-            </tbody>
-        </table>
-    </div> 
-    <div>
-        <input type="text" id="id_txt"/>
-        <input type="text" id="title_txt"/>
-        <input type="text" id="view_txt"/>
-        <input type="submit" value="submit" onclick="Save()"/>
-    </div>   
+        <!-- Khu vực Form thêm/sửa Comment -->
+        <div class="form-container">
+            <h3>Thông tin Comment</h3>
+            <div class="form-group">
+                <label for="cmt_id_txt">ID:</label>
+                <input type="text" id="cmt_id_txt" placeholder="Tự động nếu để trống" />
+            </div>
+            <div class="form-group">
+                <label for="cmt_text_txt">Nội dung:</label>
+                <input type="text" id="cmt_text_txt" placeholder="Nhập nội dung comment" />
+            </div>
+            <div class="form-group">
+                <label for="cmt_postid_txt">Post ID:</label>
+                <input type="text" id="cmt_postid_txt" placeholder="ID bài viết liên quan" />
+            </div>
+            <div class="form-group">
+                <label></label>
+                <input type="submit" value="Lưu Comment (Save)" onclick="SaveComment()" />
+            </div>
+        </div>
+    </section>
+
 </body>
 </html>
